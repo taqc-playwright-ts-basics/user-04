@@ -30,16 +30,24 @@
  */
 
 // TODO: додай тип / add a type
-export const testCases = [
+export type Status = "passed" | "failed" | "skipped";
+
+export type TestCase = {
+  id: number;
+  name: string;
+  status: Status;
+};
+
+export const testCases: TestCase[] = [
   { id: 1, name: "Login with valid credentials", status: "passed" },
   { id: 2, name: "Login with invalid password", status: "failed" },
   { id: 3, name: "Logout from dashboard", status: "passed" },
   { id: 4, name: "Reset password flow", status: "skipped" },
 ];
 
-export function countByStatus(cases, status) {
+export function countByStatus(cases: TestCase[], status: Status): number {
   // TODO: реалізуй / implement
-  return 0;
+  return cases.filter((testCase) => testCase.status == status).length;
 }
 
 export {};

@@ -28,9 +28,28 @@
  */
 
 // TODO: опиши й експортуй TestCase / define and export TestCase
+export interface TestCase {
+  id: number;
+  name: string;
+  status: "passed" | "failed" | "skipped";
+  owner?: string;
+  tags: string[];
+}
 
 // TODO: firstCase (без owner / without owner) — export const firstCase: TestCase = ...
-
+export const firstCase: TestCase = {
+  id: 1,
+  name: "First Case",
+  status: "passed",
+  tags: ["Smoke", "Without Owner"],
+};
 // TODO: secondCase (з owner / with owner) — export const secondCase: TestCase = ...
+export const secondCase: TestCase = {
+  id: 2,
+  name: "Second Case",
+  status: "skipped",
+  owner: "Mr. President",
+  tags: ["Smoke", "With Owner"],
+};
 
 export {};
